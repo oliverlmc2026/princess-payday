@@ -1,0 +1,65 @@
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#ffc4d6, #3d0a20);
+  --ink: light-dark(#5c0628, #ffe3ec);
+  --field: light-dark(#fff, #5b1433);
+  --berry: light-dark(#d11f5b, #ee4c82);
+  --on-berry: light-dark(#fff, #2b0415);
+  --deep: light-dark(#8f0d3b, #ffb3cb);
+  --on-deep: light-dark(#fff, #3d0a20);
+  --gold: #ffc93c;
+}
+:root[data-theme=light] { color-scheme: light; }
+:root[data-theme=dark] { color-scheme: dark; }
+* { box-sizing: border-box; min-width: 0; }
+[hidden] { display: none !important; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 17px/1.5 ui-rounded, "PingFang HK", "Noto Sans HK", "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+}
+main { max-width: 460px; margin: auto; padding: 20px 18px 40px; }
+header { display: flex; align-items: center; gap: 12px; margin-bottom: 22px; }
+header svg { width: 46px; fill: var(--gold); stroke: var(--ink); stroke-width: 3; stroke-linejoin: round; overflow: visible; }
+h1 { margin: 0; font-size: 26px; line-height: 1.1; }
+label, h2 { display: block; margin: 0 0 6px; font-size: 17px; font-weight: 600; }
+input {
+  position: relative; display: flex; align-items: center; justify-content: center; width: 100%; min-height: 58px; padding: 14px 16px;
+  border: 2px solid var(--ink); border-radius: 14px;
+  background: var(--field); color: var(--ink);
+  font-family: inherit; font-size: 20px; font-weight: 600; line-height: 26px; text-align: center; -webkit-appearance: none; appearance: none;
+}
+/* iOS 同 Chrome 各自有唔同嘅內部元素，兩邊都要置中 */
+input::-webkit-date-and-time-value { flex: 1; margin: 0; min-height: 26px; text-align: center; }
+input::-webkit-calendar-picker-indicator { position: absolute; right: 16px; }
+:focus-visible { outline: 3px solid var(--berry); outline-offset: 3px; }
+#result { margin-top: 26px; }
+.range { display: grid; grid-template-columns: auto 1fr auto; align-items: center; }
+.range p { margin: 0; }
+.range strong { display: block; font-size: clamp(30px, 9.6vw, 44px); line-height: 1.1; white-space: nowrap; }
+.range i { font-style: normal; text-align: center; }
+.calendar { margin: 18px -18px 0; padding: 14px 18px 16px; background: var(--field); }
+.head, #days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.head { font-size: 14px; text-align: center; }
+#days { list-style: none; margin: 4px 0 0; padding: 0; row-gap: 5px; }
+#days li {
+  position: relative; display: grid; place-items: center; height: 50px;
+  font-size: 18px; font-variant-numeric: tabular-nums;
+}
+#days small { position: absolute; top: 6px; font-size: 13px; line-height: 1; }
+#days small + b { margin-top: 15px; }
+#days b { font-weight: 600; line-height: 1.2; }
+.work { background: var(--berry); color: var(--on-berry); }
+.work:nth-child(7n+1) { border-radius: 25px 0 0 25px; }
+.work:nth-child(7n) { border-radius: 0 25px 25px 0; }
+#days .edge { background: radial-gradient(circle, var(--deep) 24px, var(--berry) 25px); color: var(--on-deep); }
+.pay { background: var(--gold); color: #5c0628; border-radius: 25px; }
+.key { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 14px 0 0; font-size: 15px; }
+.key span::before { content: ""; display: inline-block; width: 13px; height: 13px; margin-inline-end: 7px; border-radius: 50%; background: var(--berry); vertical-align: -1px; }
+.key span + span::before { background: var(--gold); }
+button {
+  width: 100%; min-height: 52px; margin-top: 18px; border: 0; border-radius: 14px;
+  background: var(--ink); color: var(--bg); font-family: inherit; font-size: 17px; font-weight: 600; cursor: pointer;
+}
+.rule { margin: 14px 0 0; font-size: 15px; }

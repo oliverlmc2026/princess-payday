@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+<meta charset="utf-8">
+<title>公主出糧日子</title>
+<meta name="claude:search" content="出糧日子計算器 (pay period calculator)。輸入出糧日期，就會計出今期糧由幾多號至幾多號，共 28 日，並用粉紅色月曆標示糧期同出糧日。">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffc4d6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#3d0a20" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-title" content="公主出糧">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <svg viewBox="0 0 100 70" aria-hidden="true"><path d="M10 60 4 20l24 18L50 6l22 32 24-18-6 40z"/><circle cx="4" cy="18" r="4"/><circle cx="50" cy="6" r="5"/><circle cx="96" cy="18" r="4"/></svg>
+    <h1>公主出糧日子</h1>
+  </header>
+
+  <label for="payday">幾時出糧？</label>
+  <input type="date" id="payday" required>
+
+  <p id="empty" hidden>揀返出糧日期，就會計到今期糧係幾多號至幾多號。</p>
+
+  <section id="result" aria-live="polite" hidden>
+    <h2>今期糧計</h2>
+    <div class="range">
+      <p><strong id="start"></strong><span id="start-day"></span></p>
+      <i>至</i>
+      <p><strong id="end"></strong><span id="end-day"></span></p>
+    </div>
+    <div class="calendar">
+      <div class="head" aria-hidden="true"><span>六</span><span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span></div>
+      <ol id="days"></ol>
+      <p class="key"><span>糧期 28 日</span><span id="payday-text"></span></p>
+    </div>
+    <button type="button" id="copy">複製結果</button>
+    <p class="rule">由出糧日之前最近嗰個星期五開始，連埋嗰日向前數 28 日。</p>
+  </section>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
